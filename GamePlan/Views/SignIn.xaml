@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:GamePlan.ViewModels"
+    x:Class="GamePlan.Views.SignIn"
+    x:DataType="vm:SignInViewModel"
+    Title="Sign In"
+    FlowDirection="RightToLeft">
+
+    <ContentPage.BindingContext>
+        <vm:SignInViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+        <Label Text="כניסה" FontAttributes="Bold" FontSize="25" TextColor="White" HorizontalOptions="Center" />
+
+        <Border Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+            <Entry
+                x:Name="nameEntry"
+                Keyboard="Email"
+                FontSize="18"
+                Placeholder="Email"
+                TextColor="Wheat"
+                Text="{Binding UserName}" />
+        </Border>
+
+        <Border Padding="0" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+            <Grid Padding="10" ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                <Entry
+                    x:Name="PasswordEntry"
+                    BackgroundColor="Transparent"
+                    FontSize="18"
+                    IsPassword="{Binding EntryAsPassword}"
+                    Placeholder="password"
+                    TextColor="Wheat"
+                    Text="{Binding UserPassword}" />
+
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ShowPasswordCommand}"
+                    Margin="5,0,0,0"
+                    Padding="0"
+                    BackgroundColor="Transparent"
+                    FontSize="24"
+                    HorizontalOptions="End"
+                    Text="{Binding PasswordIconCode}"
+                    TextColor="White" />
+            </Grid>
+        </Border>
+
+        <Button
+            Command="{Binding SignInCommand}"
+            CornerRadius="8"
+            FontSize="18"
+            HeightRequest="50"
+            Text="חיבור"
+            TextColor="White" />
+
+        <Label
+            FontSize="18"
+            HorizontalTextAlignment="Center"
+            IsVisible="{Binding SignInMessageVisible}"
+            Text="{Binding LoginMessage}"
+            TextColor="{Binding SignInMessageColor}" />
+    </VerticalStackLayout>
+</ContentPage>
